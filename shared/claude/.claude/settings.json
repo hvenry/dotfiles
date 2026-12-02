@@ -17,7 +17,8 @@
     "figma@claude-plugins-official": true,
     "notion@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
-    "obsidian@obsidian-skills": true
+    "obsidian@obsidian-skills": true,
+    "vercel@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "expo-plugins": {
