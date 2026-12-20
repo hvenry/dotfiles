@@ -42,6 +42,10 @@ Per-machine values in untracked local files keep one shared config working on bo
 - Waybar's built-in `hyprland/workspaces` module clicks with the legacy syntax, so clicks fail.
   The bar uses five `custom/ws#N` modules in `group/workspaces` instead: `workspace.py N` prints each button's state, and `on-click` focuses it with `hl.dsp.focus`.
   Buttons 1-5 always show, matching the `Super+1..5` binds; style them with `#custom-ws` and the `.active`, `.occupied`, `.empty` and `.urgent` classes.
+- In the vertical bar, custom modules shrink to their text and sit at the left edge; `config.jsonc`'s `align` does not fix it.
+  `style.css` gives `#custom-ws` and `#custom-power` a `min-width` equal to the bar `width`, so keep the two in step.
+  Every custom module also sets `icon-size` and `icon-spacing` to 0: its hidden image slot otherwise makes the bar ask for 64px at startup.
+  The bar uses the `Nerd Font Propo` variant because plain `Nerd Font` icons overhang to the right and render off-center.
 
 ## Related
 

@@ -2,8 +2,10 @@
 @define-color text       #FFFFFF;
 @define-color lightgray  #888888;
 
+/* Propo, not plain Nerd Font: its icons have no right overhang, so they center
+   in the vertical bar instead of sitting ~2px right. */
 * {
-  font-family: JetBrainsMono Nerd Font;
+  font-family: "JetBrainsMono Nerd Font Propo";
   font-size: 13px;
   padding: 0;
   margin: 0;
@@ -28,6 +30,14 @@ tooltip label {
 #workspaces {
   margin: 0;
   padding: 0;
+}
+
+/* Custom modules hug their text and sit at the left of a vertical bar;
+   full bar width lets the label center. Keep in step with "width" in config.jsonc.
+   Needs "icon-size": 0 and "icon-spacing": 0 on the module; see config.jsonc. */
+#custom-ws,
+#custom-power {
+  min-width: 32px;
 }
 
 #custom-ws {
@@ -62,7 +72,6 @@ tooltip label {
   margin: 8px 0 0 0;
   font-size: 10px;
   font-weight: 500;
-  font-family: JetBrainsMono Nerd Font;
 }
 
 #clock {

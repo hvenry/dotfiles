@@ -27,10 +27,15 @@
     "modules": ["custom/ws#1", "custom/ws#2", "custom/ws#3", "custom/ws#4", "custom/ws#5"],
   },
 
+  // Custom modules hold a hidden 24px image with 8px spacing beside the label.
+  // Until the first update hides it, it plus style.css's label min-width makes
+  // the bar ask for 64px at startup; zero both on every custom module.
   "custom/ws#1": {
     "exec": "~/.config/waybar/scripts/workspace.py 1",
     "return-type": "json",
     "format": "{}",
+    "icon-size": 0,
+    "icon-spacing": 0,
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })'",
   },
 
@@ -38,6 +43,8 @@
     "exec": "~/.config/waybar/scripts/workspace.py 2",
     "return-type": "json",
     "format": "{}",
+    "icon-size": 0,
+    "icon-spacing": 0,
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 2 })'",
   },
 
@@ -45,6 +52,8 @@
     "exec": "~/.config/waybar/scripts/workspace.py 3",
     "return-type": "json",
     "format": "{}",
+    "icon-size": 0,
+    "icon-spacing": 0,
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 3 })'",
   },
 
@@ -52,6 +61,8 @@
     "exec": "~/.config/waybar/scripts/workspace.py 4",
     "return-type": "json",
     "format": "{}",
+    "icon-size": 0,
+    "icon-spacing": 0,
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 4 })'",
   },
 
@@ -59,6 +70,8 @@
     "exec": "~/.config/waybar/scripts/workspace.py 5",
     "return-type": "json",
     "format": "{}",
+    "icon-size": 0,
+    "icon-spacing": 0,
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 5 })'",
   },
 
@@ -116,6 +129,8 @@
 
   "custom/power": {
     "format": "󰐥",
+    "icon-size": 0,
+    "icon-spacing": 0,
     "tooltip": "Logout",
     "on-click": "wlogout -c 5 -r 5 -p layer-shell",
   },
