@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quick setup script for deploying dotfiles on a new Arch Linux machine
-# Usage: bash <(curl -fsSL https://raw.github.com/user/dotfiles/master/linux/bootstrap/quick-setup.sh)
+# Usage: bash <(curl -fsSL https://raw.github.com/user/dotfiles/main/linux/bootstrap/quick-setup.sh)
 # Or:    git clone https://github.com/user/dotfiles.git ~/dotfiles && ~/dotfiles/linux/bootstrap/quick-setup.sh
 
 set -euo pipefail
