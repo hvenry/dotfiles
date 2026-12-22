@@ -38,6 +38,39 @@ and opencode (`~/.config/opencode/AGENTS.md`).
 - When end-to-end testing always be picky about the UI and pixel perfection.
 - Always hold the same high standard engineering excellence: lint, test, and document everything. Do not skip any of these steps.
 
+## Branches and environments
+
+Every repo follows one of two standards; its `AGENTS.md` says which.
+Pick release flow for apps with real users, several services, or a mobile app; trunk for everything else.
+
+### Release flow (`dev` / `stage` / `prod`)
+
+- Long-lived branches `dev` and `prod`; merging into one deploys its environment.
+- Work branches (`feat/`, `fix/`, `chore/`) open PRs into `dev`.
+- A release is a `release/x.y.z` branch (semver, no `v` prefix) cut from `dev` with a PR into `prod`:
+  the PR deploys `stage` from the proposed code, and merging it ships to `prod`.
+- A hotfix is a `hotfix/x.y.z` PR into `prod`, merged back into `dev` right after, so the branches never drift.
+- `stage` is the only environment no branch is named after: it exists for a release PR's lifetime.
+
+### Trunk (`main`)
+
+- One long-lived branch, `main` (never `master`); merging into it ships.
+- Work branches open PRs into `main`; deployed projects give each PR its own preview.
+- Single-config repos (dotfiles, a design system, a library) have no environments: `main` is the release.
+
+### Names
+
+- Environments are `dev`, `stage`, `prod`. Never `development`, `develop`, `staging`, `production`,
+  `preview`, `pilot`, `uat` or `qa`. A trunk project that deploys has `dev` (local) and `prod`.
+- Use the same names everywhere I choose them: branches, secrets (`<project>[-<service>]-<stage>`),
+  database branches, config files, CI jobs, domains.
+- Env files are `.env.<stage>` (`.env.dev`, `.env.prod`), never a framework's mode names
+  (`.env.development`, `.env.production`). Frameworks will not load them on their own, so the
+  project's scripts export them before starting the app; values already set win over the framework's
+  own `.env` loading.
+- Vendor names I cannot change (Vercel's Production/Preview/Development, integration-managed branches
+  like Neon's `vercel-dev`) stay as they are; map them to my names in config, never rename around them.
+
 ## Project instructions and docs
 
 Every repo has four kinds of Markdown, each with one fixed template so any repo reads the same:
@@ -232,7 +265,7 @@ Link existing docs for context instead of repeating them.
 - Files in `~` like `~/.zshrc` or `~/.claude/settings.json` are symlinks into the repo. Edit the repo path, never replace the symlink.
 - Before changing anything there, read `~/dotfiles/AGENTS.md` for the layout and conventions.
 - Update a machine: `git -C ~/dotfiles pull --autostash`, then from `~/dotfiles` run `./install-profile.sh <profile>` (`macos`, `arch-hyprland`, or `server`). It re-links new files and installs missing Claude plugins. Safe to re-run.
-- Pull or merge conflicts usually hit `shared/claude/.claude/settings.json`, because Claude Code writes `/model`, `/plugin`, and `/config` changes into it. Keep the keys from both sides, keep `"model": "opus[1m]"`, then check it parses with `jq . <file>`.
+- Pull or merge conflicts usually hit `shared/claude/.claude/settings.json`, because Claude Code writes `/model`, `/plugin`, and `/config` changes into it. Keep the keys from both sides, leave out any `"model"` key (I use the default model), then check it parses with `jq . <file>`.
 - Stow error "existing target is not owned by stow": a real file sits where a symlink should go. Show me the diff against the repo version before moving or deleting it.
 - Work machine: no `~/.config/dotfiles/personal` marker. Never install MCP or third-party plugins or skills there, except the approved `obsidian@obsidian-skills` plugin.
 
