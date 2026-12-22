@@ -13,13 +13,14 @@ The dotfiles only configure apps; something has to install them first.
 2. It finds Homebrew at `/opt/homebrew` or `/usr/local`, installing it only if neither exists.
 3. `brew bundle` installs everything in `macos/bootstrap/Brewfile`.
 4. It runs `install-profile.sh macos`, with `--clean` when `CLEAN=1` is set.
-5. It prints the steps that cannot be scripted: 1Password sign-in and SSH agent, AeroSpace Accessibility permission, Rectangle import.
+5. It prints the steps that cannot be scripted: 1Password sign-in, CLI integration and SSH agent, AeroSpace Accessibility permission, Rectangle import.
 
 `PROFILE`, `BREWFILE` and `DOTS_DIR` env vars override the defaults.
 
 ## Tech
 
 - Homebrew and Homebrew Bundle, GNU Stow.
+- 1Password app and CLI (`op`); see [Env secrets](env-secrets.md).
 - AeroSpace (tiling workspaces) and Rectangle (snapping) for window management.
 
 ## Key files
@@ -42,3 +43,4 @@ The dotfiles only configure apps; something has to install them first.
 - [Install profiles](install-profiles.md)
 - [Stow layout](stow-layout.md)
 - [Arch setup](arch-setup.md)
+- [Env secrets](env-secrets.md)

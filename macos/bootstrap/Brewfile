@@ -29,9 +29,10 @@ cask "ghostty"
 cask "nikitabobko/tap/aerospace"
 cask "rectangle"
 
-# Password manager
-# Add `cask "1password-cli"` too if you want the `op` command line tool.
+# Password manager. 1Password Environments serve project .env files (no plaintext on disk), `op` runs one-offs;
+# enable 1Password > Settings > Developer > "Integrate with 1Password CLI" for Touch ID unlock.
 cask "1password"
+cask "1password-cli"
 
 # Notes (vault synced with Obsidian Sync)
 cask "obsidian"

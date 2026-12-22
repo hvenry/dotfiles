@@ -105,7 +105,7 @@ main() {
   echo ""
   echo "=== Done ==="
   echo "Follow-ups that cannot be scripted:"
-  echo "  - 1Password: sign in, then enable Settings > Developer > SSH agent if you want it"
+  echo "  - 1Password: sign in, then enable Settings > Developer > 'Integrate with 1Password CLI' (and SSH agent if you want it)"
   echo "  - AeroSpace: grant Accessibility permission on first launch"
   echo "  - Rectangle: Settings > Import, choose"
   echo "      macos/rectangle/.config/rectangle/RectangleConfig.json"

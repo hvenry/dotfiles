@@ -100,6 +100,23 @@ alias c='clear'
 alias lg='lazygit'
 alias ld='lazydocker'
 
+# neonctl/neon read their API key from 1Password per call, so no token is stored in
+# ~/.config/neonctl. Fail instead of falling back to browser login, which would write one.
+if command -v op >/dev/null; then
+  _neon_op() {
+    local key
+    key="$(op read op://Dev/neon-api-key/credential 2>/dev/null)" \
+      || { echo "neonctl: cannot read op://Dev/neon-api-key (1Password locked or item missing)" >&2; return 1; }
+    NEON_API_KEY="$key" command "$@"
+  }
+  neonctl() { _neon_op neonctl "$@"; }
+  neon() { _neon_op neon "$@"; }
+  # Sync a repo's 1Password Environments to its Vercel env vars (see docs/env-secrets.md).
+  vercel-env-push() {
+    node --disable-warning=ExperimentalWarning "$HOME/dotfiles/scripts/vercel-env-push/vercel-env-push.ts" "$@"
+  }
+fi
+
 # Platform-specific ls alias
 if [[ "$OSTYPE" == "darwin"* ]]; then
   alias ls='ls -G'
