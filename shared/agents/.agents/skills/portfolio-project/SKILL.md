@@ -10,11 +10,10 @@ currently in. The portfolio renders `content/projects/*.md` files; your job is
 to gather the facts, draft the writeup, and write the file.
 
 **Portfolio repo:** `~/dev/portfolio`
-(if it is missing, print the file content for the user to paste instead)
 
 ## 1. Gather evidence from the repo before asking anything
 
-Investigate before asking anything. Read, in roughly this order:
+Read, in roughly this order:
 
 - `AGENTS.md`: the overview, stack, conventions, and the index of every doc and spec
 - Every concept doc in `docs/` (not `docs/specs/`): **the source of truth for how
@@ -335,8 +334,6 @@ cannot contradict:
 4. Set `draft: true`, so the entry shows only in `pnpm dev` until I have
    written my TODO parts and removed it
 5. Tell the user to run the portfolio dev server and check `/projects/<slug>`
-
-**Do not commit or push.** I handle all git operations myself.
 
 If the portfolio repo is not on this machine, output the complete file content
 in a code block plus the target path, and note where the image should go.

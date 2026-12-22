@@ -1,14 +1,12 @@
 # Global agent instructions
 
-Shared by every coding agent on every machine. Source of truth:
-`~/dotfiles/shared/agents/.agents/AGENTS.md` (stowed to `~/.agents/AGENTS.md`).
-Loaded by Claude Code (`@` import in `~/.claude/CLAUDE.md`), Codex (`~/.codex/AGENTS.md`),
-and opencode (`~/.config/opencode/AGENTS.md`).
+Shared by every coding agent on every machine.
+Edit only the source: `~/dotfiles/shared/agents/.agents/AGENTS.md`.
 
 ## About me
 
 - Lead CIAM software engineer at a Canadian insurance company.
-- Born 2003. Queen's University, Computing, class of 2025. Full-time software engineer.
+- Born 2003. Queen's University, Computing, class of 2025.
 - Mostly TypeScript and Python. I like exploring languages and picking the right
   tool for the job, so suggest something else when it fits better.
 - Experienced: skip beginner explanations unless I ask.
@@ -22,8 +20,8 @@ and opencode (`~/.config/opencode/AGENTS.md`).
 
 ## General Guidelines
 
-- Terse. Lead with the answer, then only the detail I need.
-- Prefer short lists and code snippets over paragraphs.
+- Lead with the answer, then only the detail I need.
+- In replies to me, prefer short lists and code snippets over paragraphs. Write docs and product text for their own readers.
 - Never use the em dash "—". Use a plain dash "-" instead.
 - When writing commit messages, NEVER auto-add your agent name as co-author.
 - When writing or editing long Markdown files, put each full sentence on its own line.
@@ -36,7 +34,7 @@ and opencode (`~/.config/opencode/AGENTS.md`).
   and capture the reproduction as a failing test before changing code. The fix is done when that
   test passes; it stays in the suite as a regression test.
 - When end-to-end testing always be picky about the UI and pixel perfection.
-- Always hold the same high standard engineering excellence: lint, test, and document everything. Do not skip any of these steps.
+- Run the repo's lint and tests on every change. Add tests for new behavior, and update the docs a change affects.
 
 ## Branches and environments
 
@@ -74,6 +72,7 @@ Pick release flow for apps with real users, several services, or a mobile app; t
 ## Project instructions and docs
 
 Every repo has four kinds of Markdown, each with one fixed template so any repo reads the same:
+
 - **`AGENTS.md`** at the repo root: how to work in the repo, and the index of everything below.
 - **Docs** (`docs/*.md`) describe what is built. Reference material, kept true to the code.
 - **Specs** (`docs/specs/*.md`) describe what is planned. Working documents that disappear once built.
@@ -263,14 +262,13 @@ Link existing docs for context instead of repeating them.
 
 - Every machine (personal macOS, work macOS, Arch) has my dotfiles repo at `~/dotfiles`, linked into `~` with GNU Stow.
 - Files in `~` like `~/.zshrc` or `~/.claude/settings.json` are symlinks into the repo. Edit the repo path, never replace the symlink.
-- Before changing anything there, read `~/dotfiles/AGENTS.md` for the layout and conventions.
+- Before changing, pulling or merging anything there, read `~/dotfiles/AGENTS.md` for the layout and conventions.
 - Update a machine: `git -C ~/dotfiles pull --autostash`, then from `~/dotfiles` run `./install-profile.sh <profile>` (`macos`, `arch-hyprland`, or `server`). It re-links new files and installs missing Claude plugins. Safe to re-run.
-- Pull or merge conflicts usually hit `shared/claude/.claude/settings.json`, because Claude Code writes `/model`, `/plugin`, and `/config` changes into it. Keep the keys from both sides, leave out any `"model"` key (I use the default model), then check it parses with `jq . <file>`.
 - Stow error "existing target is not owned by stow": a real file sits where a symlink should go. Show me the diff against the repo version before moving or deleting it.
 - Work machine: no `~/.config/dotfiles/personal` marker. Never install MCP or third-party plugins or skills there, except the approved `obsidian@obsidian-skills` plugin.
 
 ## Time estimates
 
-- Never estimate in calendar time (days, weeks, sprints, "multi-week").
-- Size work by scope instead: number of steps, files, or components.
+- Never estimate in days, weeks or sprints. Size work by scope: number of steps, files, or components.
+- For work you will do yourself, a rough estimate in minutes or hours is fine.
 - Never pad plans with phases, milestones, or buffers I did not ask for.

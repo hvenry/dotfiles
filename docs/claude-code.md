@@ -36,7 +36,7 @@ Tracking the manifest and syncing from it gives the same setup everywhere, while
   On a machine without the marker they stay uninstalled, and `/plugin` shows them as "not cached".
 - `obsidian@obsidian-skills` is approved for work machines and installs everywhere.
 - Claude Code writes `/model`, `/plugin` and `/config` changes straight into the tracked `settings.json`.
-  Review that diff before committing or pulling; on conflicts keep both sides' keys but no `"model"` key (every machine uses the default model), then run `jq .` on the file.
+  Review that diff before committing or pulling; the merge rule is in `AGENTS.md` under Conventions.
 - `npx skills add -g` skills are not tracked; they live in `~/.agents/` on the machine that installed them.
 
 ## Related
